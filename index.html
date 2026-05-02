@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alassio @ The Italian Plaza — Guest Guide</title>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #F7F8FA;
+  --surface:      #FFFFFF;
+  --surface2:     #F0F2F5;
+  --navy:         #1B2A4A;
+  --navy-mid:     #2C3E63;
+  --slate:        #5A6882;
+  --accent:       #8B1A1A;
+  --accent-light: #A52020;
+  --accent-pale:  #F5EAEA;
+  --gold:         #B8963E;
+  --gold-light:   #D4AF5A;
+  --gold-pale:    #F7F0DC;
+  --sage:         #3D6B52;
+  --rule:         #E0E4ED;
+  --text:         #1B2435;
+  --text-muted:   #6B7A96;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Franklin gothic', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  color: var(--surface);
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 40px,
+    rgba(184,150,62,0.05) 40px, rgba(184,150,62,0.05) 41px
+  );
+}
+.header-ornament {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold-light);
+  font-size: 0.71rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+	
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--surface);
+  margin-bottom: 0.4rem;
+}
+header h1 span {
+  color: var(--gold-light);
+  font-style: normal;
+  font-weight: 600;
+}
+.header-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.5rem;
+}
+.header-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  justify-content: center;
+  margin: 1.2rem auto 0;
+  max-width: 260px;
+}
+.header-divider::before,
+.header-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+.header-divider-diamond {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ── WELCOME STRIP ── */
+.welcome-strip {
+  background: var(--accent);
+	font-family: 'Cormorant Garamond', serif;
+  color: #fff;
+  text-align: center;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(27,42,74,0.07);
+}
+.nav-inner {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex: 0 0 auto;
+  padding: 1rem 1.1rem;
+  font-size: 0.63rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: 'Jost', sans-serif;
+}
+.nav-tab:hover { color: var(--accent); }
+.nav-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+/* ── PANELS ── */
+.panel { display: none; animation: fadeIn 0.3s ease; }
+.panel.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--navy);
+  padding: 2rem 0 0.5rem;
+  border-bottom: 2px solid var(--gold-pale);
+  margin-bottom: 1.5rem;
+}
+
+/* ── ACCORDION ── */
+.accordion {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+.accordion-header {
+  width: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+  cursor: pointer;
+  text-align: left;
+  gap: 1rem;
+  font-family: 'Jost', sans-serif;
+}
+.accordion-header:hover { background: var(--surface2); }
+.acc-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.acc-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--accent-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.acc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--text);
+}
+.acc-chevron {
+  color: var(--accent);
+  font-size: 0.65rem;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.accordion.open .acc-chevron { transform: rotate(180deg); }
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.accordion.open .accordion-body { max-height: 800px; }
+.accordion-inner {
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* ── INFO ROWS ── */
+.info-row {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--surface2);
+  align-items: flex-start;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+  min-width: 90px;
+  padding-top: 2px;
+}
+.info-value {
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.55;
+  flex: 1;
+}
+.info-value strong {
+  font-weight: 500;
+  color: var(--navy);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+}
+
+/* ── CREDENTIAL BOX ── */
+.credential-box {
+  background: var(--navy);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.cred-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.cred-key {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 0.25rem;
+}
+.cred-val {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  font-weight: 300;
+}
+.cred-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+.copy-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: 'Jost', sans-serif;
+  flex-shrink: 0;
+}
+.copy-btn:hover { background: var(--accent-light); }
+.copy-btn.copied { background: var(--sage); }
+
+/* ── RULE LIST ── */
+.rule-list { list-style: none; }
+.rule-list li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--surface2);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--text);
+  align-items: flex-start;
+}
+.rule-list li:last-child { border-bottom: none; }
+.rule-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+/* ── NOTE BLOCK ── */
+.note-block {
+  background: var(--surface2);
+  border-left: 3px solid var(--accent);
+  padding: 0.9rem 1.1rem;
+  margin: 0.75rem 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ── TIME DISPLAY ── */
+.time-display {
+  display: flex;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+.time-card {
+  flex: 1;
+  background: var(--navy);
+  border-radius: 6px;
+  padding: 1rem;
+  text-align: center;
+}
+.tc-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 0.4rem;
+}
+.tc-time {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+}
+
+/* ── CONTACT GRID ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1rem;
+  text-align: center;
+}
+.contact-card .cc-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--navy);
+  margin-bottom: 0.15rem;
+}
+.contact-card .cc-role {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+.contact-card a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ── SECTION HEADING ── */
+.section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--gold);
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ── WELCOME CARD ── */
+.welcome-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.5rem 1.25rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.welcome-card .wc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+.welcome-card p {
+  font-size: 0.87rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.welcome-card .wc-sig {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gold);
+  margin-top: 1rem;
+}
+
+/* ── QUICK GRID ── */
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.quick-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.1rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  text-align: center;
+}
+.quick-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-pale);
+}
+.qc-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.qc-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 2rem;
+}
+footer span { color: var(--gold-light); }
+
+/* ── LISTING CARDS ── */
+.listing-intro {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+.listing-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.listing-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.listing-card:hover {
+  box-shadow: 0 4px 20px rgba(27,42,74,0.1);
+  border-color: rgba(139,26,26,0.3);
+}
+.listing-img-wrap {
+  width: 100%;
+  height: 160px;
+  position: relative;
+  overflow: hidden;
+}
+.listing-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 80%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-style: italic;
+    color: #D4AF37;
+  letter-spacing: 0.05em;
+}
+.listing-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.25rem 0.55rem;
+  border-radius: 3px;
+  font-family: 'Jost', sans-serif;
+}
+.listing-body { padding: 1rem 1.15rem 1.15rem; }
+.listing-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+.listing-meta {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+.listing-desc {
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+.listing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--navy);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+  font-family: 'Jost', sans-serif;
+}
+.listing-link:hover { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">Luxury 1BD · Unit #4 · Second Floor</div>
+  <h1>Alassio <span>@ The Italian Plaza</span></h1>
+  <div class="header-sub">1910 Vermont St, Houston, TX 77019</div>
+  <div class="header-divider"><div class="header-divider-diamond"></div></div>
+</header>
+
+<div class="welcome-strip"><strong>Welcome to your home away from home!</strong></div>
+
+<nav>
+	  <div class="nav-inner">
+    <button class="nav-tab active" onclick="showPanel('welcome')">Welcome</button>
+    <button class="nav-tab" onclick="showPanel('checkin')">Check-In</button>
+    <button class="nav-tab" onclick="showPanel('wifi')">Wi-Fi</button>
+    <button class="nav-tab" onclick="showPanel('parking')">Parking</button>
+    <button class="nav-tab" onclick="showPanel('rules')">House Rules</button>
+    <button class="nav-tab" onclick="showPanel('checkout')">Check-Out</button>
+    <button class="nav-tab" onclick="showPanel('contact')">Contact</button>
+    <button class="nav-tab" onclick="showPanel('collection')">Our Collection</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- WELCOME -->
+  <div id="panel-welcome" class="panel active">
+    <div class="panel-title">Benvenuto</div>
+
+    <div class="welcome-card">
+      <div class="wc-title">We're so glad you're here</div>
+      <p>Thank you for choosing Alassio at The Italian Plaza. We've poured our hearts into this space and hope it feels like your home away from home during your time in Houston's vibrant Montrose neighborhood.</p>
+      <div class="wc-sig">— Nicola, David &amp; Matteo</div>
+    </div>
+
+    <div class="section-heading">Quick Access</div>
+    <div class="quick-grid">
+      <div class="quick-card" onclick="showPanel('checkin')">
+        <div class="qc-icon">🔑</div>
+        <div class="qc-label">Check-In</div>
+      </div>
+      <div class="quick-card" onclick="showPanel('wifi')">
+        <div class="qc-icon">📶</div>
+        <div class="qc-label">Wi-Fi</div>
+      </div>
+      <div class="quick-card" onclick="showPanel('parking')">
+        <div class="qc-icon">🅿️</div>
+        <div class="qc-label">Parking</div>
+      </div>
+      <div class="quick-card" onclick="showPanel('rules')">
+        <div class="qc-icon">📋</div>
+        <div class="qc-label">House Rules</div>
+      </div>
+      <div class="quick-card" onclick="showPanel('checkout')">
+        <div class="qc-icon">🚪</div>
+        <div class="qc-label">Check-Out</div>
+      </div>
+      <div class="quick-card" onclick="showPanel('contact')">
+        <div class="qc-icon">💬</div>
+        <div class="qc-label">Contact</div>
+      </div>
+    </div>
+
+    <div class="section-heading">General Check-In/Check-Out at a Glance</div>
+    <div class="time-display">
+      <div class="time-card">
+        <div class="tc-label">Check-In</div>
+        <div class="tc-time">3:00 PM</div>
+      </div>
+      <div class="time-card">
+        <div class="tc-label">Check-Out</div>
+        <div class="tc-time">11:00 AM</div>
+      </div>
+    </div>
+    <div class="note-block">
+      Need an early check-in or late check-out? Reach out in advance — we'll do our best to accommodate based on availability, for a small fee.
+    </div>
+  </div>
+
+  <!-- CHECK-IN -->
+  <div id="panel-checkin" class="panel">
+    <div class="panel-title">Check-In</div>
+
+    <div class="accordion open" id="acc-time">
+      <button class="accordion-header" onclick="toggleAcc('acc-time')">
+        <div class="acc-left">
+          <div class="acc-icon">🕒</div>
+          <div class="acc-label">Arrival Time</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="time-display">
+            <div class="time-card">
+              <div class="tc-label">Check-In Begins</div>
+              <div class="tc-time">3:00 PM</div>
+            </div>
+          </div>
+          <div class="note-block">Early check-in may be available for a fee — message us in advance through the booking app.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-location">
+      <button class="accordion-header" onclick="toggleAcc('acc-location')">
+        <div class="acc-left">
+          <div class="acc-icon">📍</div>
+          <div class="acc-label">Address &amp; Unit</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="info-row">
+            <div class="info-label">Address</div>
+            <div class="info-value"><strong>1910 Vermont St</strong><br>Houston, TX 77019</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Unit</div>
+            <div class="info-value"><strong>#4</strong> — Second floor, first unit on the right</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-door">
+      <button class="accordion-header" onclick="toggleAcc('acc-door')">
+        <div class="acc-left">
+          <div class="acc-icon">🔑</div>
+          <div class="acc-label">Door Access</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="credential-box">
+            <div class="cred-row">
+              <div>
+                <div class="cred-key">Door Code</div>
+                <div class="cred-val">
+								</div>
+              </div>
+
+          <a href="https://www.airbnb.com/trips"
+   onclick="window.location='airbnb://reservations';"
+   style="
+     display:block;
+     margin-top:10px;
+     padding:10px 12px;
+     text-align:center;
+     background:#d4af37;
+     color:#000;
+     font-weight:600;
+     border-radius:6px;
+     text-decoration:none;
+   ">
+   View Your Reservation For Door Code
+</a>
+
+          </a>
+            </div>
+          </div>
+          <ul class="rule-list">
+            <li><div class="rule-dot"></div><span>Enter the code, then press the long <strong>"Ultraloq" button</strong> — not the fingerprint scanner in the center</span></li>
+            <li><div class="rule-dot"></div><span>Use the <strong>keypad on the door</strong>, not the lockbox on the wall</span></li>
+            <li><div class="rule-dot"></div><span>To lock: press the lock button on the keypad — no need to re-enter the code</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-issues">
+      <button class="accordion-header" onclick="toggleAcc('acc-issues')">
+        <div class="acc-left">
+          <div class="acc-icon">⚠️</div>
+          <div class="acc-label">Issues on Arrival</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="note-block">If anything is missing, broken, or not properly cleaned, let us know <strong>by the first night of your stay</strong> and we'll resolve it as quickly as possible.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI-FI -->
+  <div id="panel-wifi" class="panel">
+    <div class="panel-title">Wi-Fi</div>
+    <div class="credential-box">
+      <div class="cred-row">
+        <div>
+          <div class="cred-key">Network</div>
+          <div class="cred-val">1910_Vermont_5</div>
+        </div>
+        <button class="copy-btn" onclick="copyText('1910_Vermont_5', this)">Copy</button>
+      </div>
+      <div class="cred-divider"></div>
+      <div class="cred-row">
+        <div>
+          <div class="cred-key">Password</div>
+          <div class="cred-val">Vermont@2025</div>
+        </div>
+        <button class="copy-btn" onclick="copyText('Vermont@2025', this)">Copy</button>
+      </div>
+    </div>
+    <div class="note-block">Tap "Copy" next to the password, then connect from your device's Wi-Fi settings. The 5GHz network offers the fastest speeds.</div>
+  </div>
+
+  <!-- PARKING -->
+  <div id="panel-parking" class="panel">
+    <div class="panel-title">Parking</div>
+
+    <div class="accordion open" id="acc-onsite">
+      <button class="accordion-header" onclick="toggleAcc('acc-onsite')">
+        <div class="acc-left">
+          <div class="acc-icon">🅿️</div>
+          <div class="acc-label">Onsite Parking</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="info-row">
+            <div class="info-label">Entry</div>
+            <div class="info-value">Behind the building — enter from <strong>Park St</strong></div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Cost</div>
+            <div class="info-value"><strong>Complimentary</strong></div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Capacity</div>
+            <div class="info-value">Up to 3 compact cars — first come, first served</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-street">
+      <button class="accordion-header" onclick="toggleAcc('acc-street')">
+        <div class="acc-left">
+          <div class="acc-icon">🛣️</div>
+          <div class="acc-label">Street Parking</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="note-block">Ample complimentary street parking is available on Vermont St and surrounding streets nearby.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOUSE RULES -->
+  <div id="panel-rules" class="panel">
+    <div class="panel-title">House Rules</div>
+
+    <div class="accordion open" id="acc-guests">
+      <button class="accordion-header" onclick="toggleAcc('acc-guests')">
+        <div class="acc-left">
+          <div class="acc-icon">👥</div>
+          <div class="acc-label">Guests &amp; Occupancy</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <ul class="rule-list">
+            <li><div class="rule-dot"></div><span>Maximum <strong>2 guests</strong></span></li>
+            <li><div class="rule-dot"></div><span>No pets allowed</span></li>
+            <li><div class="rule-dot"></div><span>No parties or events</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-quiet">
+      <button class="accordion-header" onclick="toggleAcc('acc-quiet')">
+        <div class="acc-left">
+          <div class="acc-icon">🌙</div>
+          <div class="acc-label">Quiet Hours</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="info-row">
+            <div class="info-label">Hours</div>
+            <div class="info-value"><strong>10:00 PM – 7:00 AM</strong></div>
+          </div>
+          <div class="note-block">Please be mindful of neighbors during quiet hours — this is a shared building.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-smoking">
+      <button class="accordion-header" onclick="toggleAcc('acc-smoking')">
+        <div class="acc-left">
+          <div class="acc-icon">🚭</div>
+          <div class="acc-label">No Smoking</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="note-block"><strong>Strictly prohibited</strong> inside the unit and on the shared patio. If smoke is detected during cleaning, a <strong>$250 fine</strong> will be imposed to cover advanced cleaning and air treatment.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-other">
+      <button class="accordion-header" onclick="toggleAcc('acc-other')">
+        <div class="acc-left">
+          <div class="acc-icon">📌</div>
+          <div class="acc-label">Additional Rules</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <ul class="rule-list">
+            <li><div class="rule-dot"></div><span>No commercial photography</span></li>
+            <li><div class="rule-dot"></div><span>Please treat the space with care and respect — you're a guest in someone's home</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+		    <div class="accordion" id="acc-trash-rules">
+      <button class="accordion-header" onclick="toggleAcc('acc-trash-rules')">
+        <div class="acc-left">
+          <div class="acc-icon">🗑️</div>
+          <div class="acc-label">Trash</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="info-row">
+            <div class="info-label">Location</div>
+            <div class="info-value">Black bins in the <strong>parking lot behind the building</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECK-OUT -->
+  <div id="panel-checkout" class="panel">
+    <div class="panel-title">Check-Out</div>
+
+    <div class="time-display">
+      <div class="time-card">
+        <div class="tc-label">Check-Out By</div>
+        <div class="tc-time">11:00 AM</div>
+      </div>
+    </div>
+    <div class="note-block">Need a bit more time? Reach out as early as possible — we'll do our best to accommodate a late check-out if the schedule allows.</div>
+
+    <div class="section-heading">Before You Leave</div>
+
+    <div class="accordion open" id="acc-co-trash">
+      <button class="accordion-header" onclick="toggleAcc('acc-co-trash')">
+        <div class="acc-left">
+          <div class="acc-icon">🗑️</div>
+          <div class="acc-label">Trash Disposal</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="note-block">Please place all trash in the <strong>black bin in the parking lot</strong> behind the building before departing. We truly appreciate your thoughtfulness.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-co-lock">
+      <button class="accordion-header" onclick="toggleAcc('acc-co-lock')">
+        <div class="acc-left">
+          <div class="acc-icon">🔒</div>
+          <div class="acc-label">Lock Up</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="note-block">Press the lock button on the keypad to secure the door — no code required. Please confirm the door is fully latched before leaving.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" id="acc-co-review">
+      <button class="accordion-header" onclick="toggleAcc('acc-co-review')">
+        <div class="acc-left">
+          <div class="acc-icon">⭐</div>
+          <div class="acc-label">Share Your Experience</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <div class="note-block">We poured our hearts into this space. If your stay was a pleasure, a <strong>5-star review or 10/10 rating</strong> on Airbnb means the world to us and genuinely supports our small family business. 🥰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="panel-contact" class="panel">
+    <div class="panel-title">Contact</div>
+
+    <div class="note-block">For all questions and assistance, please <strong>message us through the Airbnb app</strong>. We're available daily from 6:00 AM – 10:00 PM.</div>
+
+    <div class="section-heading">Emergency Contacts</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="cc-name">Stefano</div>
+        <div class="cc-role">Manager</div>
+        <a href="tel:+19717700699">(971) 770-0699</a>
+      </div>
+      <div class="contact-card">
+        <div class="cc-name">Matteo</div>
+        <div class="cc-role">Host</div>
+        <a href="tel:+12625017399">(262) 501-7399</a>
+      </div>
+    </div>
+
+    <div class="section-heading">Local Recommendations</div>
+    <div class="note-block">Looking for the best bars, restaurants, or things to do in Montrose? Message us on the Airbnb app — we're happy to share our favorite spots and make your stay unforgettable.</div>
+
+    <div class="accordion" id="acc-manual">
+      <button class="accordion-header" onclick="toggleAcc('acc-manual')">
+        <div class="acc-left">
+          <div class="acc-icon">📖</div>
+          <div class="acc-label">House Manual</div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <ul class="rule-list">
+            <li><div class="rule-dot"></div><span>TV details — refer to the guide within the Airbnb listing</span></li>
+            <li><div class="rule-dot"></div><span>Washer &amp; Dryer — available for guest use; instructions in the Airbnb listing</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUR COLLECTION -->
+  <div id="panel-collection" class="panel">
+    <div class="panel-title">Our Collection</div>
+    <p class="listing-intro">
+      Each residence at The Italian Plaza is named for a beloved Italian city — individually styled, yet united by the same commitment to warmth, quality, and the spirit of <em>la dolce vita</em>. We invite you to explore our full portfolio for your next visit to Houston.
+    </p>
+
+    <div class="listing-grid">
+
+      <div class="listing-card">
+        <div class="listing-img-wrap">
+          <div class="listing-img-placeholder">Alassio</div>
+          <div class="listing-badge">Currently Hosting You</div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-name">Alassio — Unit #4</div>
+          <div class="listing-meta">Luxury 1 Bedroom · Montrose · The Italian Plaza</div>
+          <div class="listing-desc">The Ligurian Riviera inspires this airy, sunlit suite — your current home away from home. Refined finishes, keypad entry, and a prime Montrose address.</div>
+          <a class="listing-link" href="https://www.airbnb.com/rooms/1392029330852146910?unique_share_id=39880587-bc4c-4768-ac27-837632b81c82&viralityEntryPoint=1&s=76" target="_blank" rel="noopener">
+            View on Airbnb &nbsp;→
+          </a>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-img-wrap">
+          <div class="listing-img-placeholder">Venezia</div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-name">Venezia — Unit #2</div>
+          <div class="listing-meta">Elegant 1 Bedroom · Montrose · The Italian Plaza</div>
+          <div class="listing-desc">Evoking the romance of Venice's grand canals, this elegantly appointed retreat offers modern comforts in the heart of Houston's most vibrant neighborhood.</div>
+          <a class="listing-link" href="https://www.airbnb.com/rooms/1392758998218518471?unique_share_id=44f98c76-595f-4e0f-9fd2-f5fe3ead1954&viralityEntryPoint=1&s=76" target="_blank" rel="noopener">
+            View on Airbnb &nbsp;→
+          </a>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-img-wrap">
+          <div class="listing-img-placeholder">Firenze</div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-name">Firenze — Unit #3</div>
+          <div class="listing-meta">Elegant 1 Bedroom · Montrose · The Italian Plaza</div>
+          <div class="listing-desc">Florence has long set the standard for beauty and refinement — this warmly curated unit carries that spirit forward with thoughtful design and a welcoming atmosphere.</div>
+          <a class="listing-link" href="https://www.airbnb.com/rooms/1393608900774491625?unique_share_id=cfb3d3e0-57e1-4692-b3db-0ef4cfe5c950&viralityEntryPoint=1&s=76" target="_blank" rel="noopener">
+            View on Airbnb &nbsp;→
+          </a>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-img-wrap">
+          <div class="listing-img-placeholder">Milano</div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-name">Milano — Unit #5</div>
+          <div class="listing-meta">Luxury 1 Bedroom · Montrose · The Italian Plaza</div>
+          <div class="listing-desc">A nod to Milan's effortless sophistication — clean lines, quality furnishings, and a distinct sense of style for the discerning traveler.</div>
+          <a class="listing-link" href="https://www.airbnb.com/rooms/1393780216703368049?unique_share_id=6ba4ca81-2940-4c6e-ad5d-53021cd980d4&viralityEntryPoint=1&s=76" target="_blank" rel="noopener">
+            View on Airbnb &nbsp;→
+          </a>
+        </div>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-img-wrap">
+          <div class="listing-img-placeholder">The Plaza</div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-name">The Italian Plaza — Flagship</div>
+          <div class="listing-meta">Luxury Stay · Montrose · Houston</div>
+          <div class="listing-desc">The heart of our collection — a landmark space that captures the full breadth of what Italian hospitality in the heart of Montrose can be.</div>
+          <a class="listing-link" href="https://www.airbnb.com/rooms/31511311?unique_share_id=d0e93f2f-96f8-4678-9599-f3ecc9f4df7e&viralityEntryPoint=1&s=76" target="_blank" rel="noopener">
+            View on Airbnb &nbsp;→
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span>Alassio @ The Italian Plaza</span> &nbsp;·&nbsp; Unit #4 &nbsp;·&nbsp; Houston, TX
+</footer>
+
+<script>
+  function showPanel(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    const map = ['welcome','checkin','wifi','parking','rules','checkout','contact','collection'];
+    document.querySelectorAll('.nav-tab')[map.indexOf(id)].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleAcc(id) {
+    const acc = document.getElementById(id);
+    const isOpen = acc.classList.contains('open');
+    acc.closest('.panel').querySelectorAll('.accordion').forEach(a => a.classList.remove('open'));
+    if (!isOpen) acc.classList.add('open');
+  }
+
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
